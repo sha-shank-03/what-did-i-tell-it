@@ -20,10 +20,13 @@ const data = (id, s) => `<script type="text/plain" id="${id}">${s}</script>\n`;
 const zip = b => gzipSync(b, { level: 9 }).toString('base64');
 const json = p => JSON.stringify(JSON.parse(fs.readFileSync(at(p), 'utf8'))).replace(/</g, '\\u003c');
 
-const blocks = data('f-wasm', zip(fs.readFileSync(at('node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm'))))
+// The page's own code comes first, so the buttons work while the 27 MB model is still arriving.
+// f-end comes last: if it is missing, the page did not finish loading.
+const big = data('f-wasm', zip(fs.readFileSync(at('node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm'))))
   + data('f-model', zip(model)) + data('f-vocab', zip(fs.readFileSync(at(MODEL + 'vocab.txt'))))
-  + data('f-weights', json('src/weights.json')) + data('f-demo', json('demo/history.json'))
-  + data('f-worker', await bundle('site/worker.js')) + `<script>${await bundle('site/app.js')}</script>\n`;
+  + data('f-worker', await bundle('site/worker.js')) + data('f-end', 'end');
+const blocks = data('f-weights', json('src/weights.json')) + data('f-demo', json('demo/history.json'))
+  + `<script>const BIG = ${big.length};</script>\n<script>${await bundle('site/app.js')}</script>\n` + big;
 
 
 const html = fs.readFileSync(at('site/index.html'), 'utf8').replace('<!--DATA-->', () => blocks);

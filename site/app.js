@@ -23,6 +23,18 @@ const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`;
 let state = null, run = 0;
 
 // ---- the model, unpacked from inside this page -------------------------------------
+// Opened from the web, the page shows before the model has arrived. This waits for the rest.
+const PARTS = ['f-wasm', 'f-model', 'f-vocab', 'f-worker'];
+const arrived = () => { let n = 0; for (const id of PARTS) for (const t of $(id)?.childNodes || []) n += t.length; return Math.min(99, Math.floor(100 * n / BIG)); };
+let loaded = document.readyState !== 'loading';
+const whole = loaded ? Promise.resolve() : new Promise(ok => addEventListener('DOMContentLoaded', () => { loaded = true; ok(); }, { once: true }));
+function showLoading() {
+  $('load').hidden = loaded;
+  if (loaded) return;
+  $('load').textContent = `Getting the checker: ${arrived()}% of 27 MB. You can already choose your file.`;
+  if (state && !state.read) $('busy-t').textContent = `Getting the checker: ${arrived()}% of 27 MB`;
+  setTimeout(showLoading, 300);
+}
 let engine;
 async function unpack(id) {
   const s = atob($(id).textContent.trim()), b = new Uint8Array(s.length);
@@ -31,11 +43,14 @@ async function unpack(id) {
 }
 function startEngine() {
   return engine ||= (async () => {
+    await whole;
+    if (!$('f-end')) throw new Error('the page did not finish loading, so reload it and try again');
     const [wasm, model, vocab] = await Promise.all([unpack('f-wasm'), unpack('f-model'), unpack('f-vocab')]);
-    const weights = JSON.parse($('f-weights').textContent), voc = new TextDecoder().decode(vocab);
+    const weights = JSON.parse($('f-weights').textContent), voc = new TextDecoder().decode(vocab), code = $('f-worker').textContent;
+    for (const id of PARTS) $(id).remove();          // the unpacked copies are enough; phones are short of memory
     const phone = matchMedia('(pointer: coarse)').matches;
     const n = Math.max(1, Math.min(phone ? 2 : 4, (navigator.hardwareConcurrency || 2) - 1));
-    const url = URL.createObjectURL(new Blob([$('f-worker').textContent], { type: 'text/javascript' }));
+    const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     return Promise.all(Array.from({ length: n }, () => new Promise((ok, no) => {
       const w = new Worker(url);
       w.onerror = e => no(new Error(e.message || 'worker'));
@@ -81,7 +96,7 @@ async function check(history, { demo = false, pasted = false } = {}) {
       }
     }));
     if (mine === run) results();
-  } catch (e) { if (mine === run) fail('This browser could not run the check (' + (e?.message || e) + '). A recent Chrome, Edge, Firefox or Safari should work.'); }
+  } catch (e) { if (mine === run) fail('The check could not run: ' + (e?.message || e) + '. If this keeps happening, try a recent browser on a computer.'); }
 }
 const size = c => c.messages.reduce((n, m) => n + m.length + 40, 0);
 let jobs = 0;
@@ -94,6 +109,7 @@ function progress(done, total, secs = 0) {
   const p = Math.min(1, done / total), left = p > 0.03 && secs > 4 ? secs / p - secs : 0;
   $('bar').style.width = 100 * p + '%';
   $('busy-n').textContent = num(count());
+  if (!loaded) return;
   $('busy-t').textContent = !state.read ? 'Getting ready' : `${many(state.read, 'chat')} read` + (left > 90 ? `, about ${Math.round(left / 60)} minutes left` : left > 5 ? `, about ${Math.ceil(left / 10) * 10} seconds left` : '');
 }
 function fail(text) { document.body.dataset.view = 'start'; $('err').textContent = text; $('err').scrollIntoView({ block: 'center' }); }
@@ -231,3 +247,5 @@ $('copy').onclick = async () => {
   setTimeout(() => { $('copy').textContent = 'Copy this message'; }, 2500);
 };
 for (const x of document.querySelectorAll('.ex')) x.replaceWith(bar(x.textContent));
+showLoading();
+whole.then(showLoading);

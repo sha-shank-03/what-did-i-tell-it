@@ -55,7 +55,8 @@ hashes and everything that changed later are in [`docs/FREEZE.md`](docs/FREEZE.m
 - The group is wrong about one time in four.
 - **English only.** In Spanish, German, French and Hindi it found 2 of 36.
 - It reads what you typed. Not photos, voice, files you added, or the answers.
-- It has only been run in Chrome's engine, not in Safari or Firefox.
+- It was tested in Chrome's engine and in WebKit, the engine Safari uses, on a
+  computer. It has not been run on a real phone, or in Firefox.
 - The export formats were rebuilt from descriptions, not from a real export. If
   your file is refused, please open an issue with the error, never with the file.
 
@@ -67,7 +68,8 @@ Three things you can check yourself:
   (`connect-src 'none'`, near the top of [`site/index.html`](site/index.html)).
   In a test, requests by fetch, image, websocket and worker were blocked, and
   the server saw nothing.
-- It works with the wifi off, because the AI model is inside the file.
+- Once it has loaded it works with the wifi off, because the AI model is inside
+  the page.
 - It saves nothing. Close the tab and the result is gone.
 
 The only way out is a link you tap yourself, which opens that chat on

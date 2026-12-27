@@ -7,6 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>What did I tell it?</title>
+<meta name="description" content="See the private things you typed into ChatGPT or Claude, then delete those chats. Your chats stay on your device.">
+<meta property="og:title" content="What did I tell ChatGPT?">
+<meta property="og:description" content="See the private things you typed, then delete those chats. Free, open source, and your chats stay on your device.">
+<meta property="og:image" content="https://sha-shank-03.github.io/what-did-i-tell-it/docs/result.png">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#17141a;--soft:#625b66;--line:#e4dee3;--bar:#17141a;--pink:#ff9dbf;--dark:#17141a}
 @media(prefers-color-scheme:dark){:root{--bg:#17141a;--ink:#f5eff3;--soft:#b6acb6;--line:#38323b;--bar:#f5eff3}}
@@ -37,6 +41,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f5bff;outline-offset:3p
 .top .bar{background:var(--dark);color:transparent}
 .bar{background:var(--bar);color:transparent;border-radius:2px;padding:.12em .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}
 .bar.up,.top .bar.up{background:var(--pink);color:var(--dark);user-select:text;-webkit-user-select:text}
+.ex{background:var(--dark);color:transparent;border-radius:2px}
 .chat .bar.up{background:#ffd3e2}
 section{padding-block:clamp(40px,6vw,76px)}
 section+section{border-top:1px solid var(--line)}
@@ -91,7 +96,8 @@ a{color:inherit}
         <button class="btn line" id="demo" type="button">Try it with a made-up one</button>
       </div>
       <p id="err" role="alert"></p>
-      <p class="small-print">Works with ChatGPT and Claude, in English. Your chats stay on this device: this page is blocked from connecting to anything, so you can turn your wifi off first.</p>
+      <p class="small-print" id="load" hidden></p>
+      <p class="small-print">Works with ChatGPT and Claude, in English. Your chats stay on this device: this page is blocked from sending anything out. Once it has loaded you can turn your wifi off and it still works.</p>
     </div>
     <div class="chat" aria-label="Example chat lines with the private parts covered">
       <p>Why do people wake up at 3am? <span class="ex">the doctor put me on sertraline and I haven't told anyone at home</span></p>
