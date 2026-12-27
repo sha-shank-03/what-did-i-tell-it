@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from connecting to anything. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What did I tell it?</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17141a;--soft:#625b66;--line:#e4dee3;--bar:#17141a;--pink:#ff9dbf;--dark:#17141a}
+@media(prefers-color-scheme:dark){:root{--bg:#17141a;--ink:#f5eff3;--soft:#b6acb6;--line:#38323b;--bar:#f5eff3}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.04;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(27px,3.4vw,38px)}
+.top{background:var(--pink);color:var(--dark)}
+.top .in{padding-block:clamp(36px,6vw,84px)}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
+.lead{font-size:clamp(18px,1.7vw,21px);margin-top:20px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:2px solid var(--dark);border-radius:6px;background:var(--dark);color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
+
+.btn.small{min-height:44px;font-size:15px;padding:6px 16px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.row-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+:focus-visible{outline:3px solid #2f5bff;outline-offset:3px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+input[type=file]:focus-visible+label{outline:3px solid #2f5bff;outline-offset:3px}
+.small-print{font-size:15px;margin-top:16px;max-width:36em}
+#err{font-weight:700;margin-top:18px;max-width:34em}#err:empty{display:none}
+#drop.over{box-shadow:inset 0 0 0 10px var(--dark)}
+.chat{display:grid;gap:14px}
+.chat p{background:#fff;color:var(--dark);border-radius:20px 20px 4px 20px;padding:16px 20px;font-size:18px;line-height:1.6;justify-self:end;max-width:92%}
+.chat p:nth-child(2){justify-self:start;margin-left:6%}
+.top .bar{background:var(--dark);color:transparent}
+.bar{background:var(--bar);color:transparent;border-radius:2px;padding:.12em .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}
+.bar.up,.top .bar.up{background:var(--pink);color:var(--dark);user-select:text;-webkit-user-select:text}
+.chat .bar.up{background:#ffd3e2}
+section{padding-block:clamp(40px,6vw,76px)}
+section+section{border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:28px}
+h3{font-size:20px;line-height:1.3;font-weight:700}
+ol{padding-left:1.3em;margin-top:12px}li+li{margin-top:8px}
+.muted{color:var(--soft)}
+.q-ask{border:2px solid var(--ink);border-radius:6px;padding:18px 20px;margin:20px 0 16px;max-width:46em}
+textarea{display:block;width:100%;min-height:130px;margin:16px 0;padding:14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:inherit;font:inherit;resize:vertical}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:26px}
+.facts b{display:block;font-size:clamp(40px,5vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.plain{list-style:none;padding:0;margin-top:26px;max-width:46em}
+body:not([data-view=start]) .v-start,body:not([data-view=busy]) .v-busy,body:not([data-view=done]) .v-done{display:none}
+.v-busy{min-height:100vh;display:grid;align-items:center}
+.v-busy .in{width:100%}
+.big{font-size:clamp(110px,23vw,250px);line-height:.84;font-weight:800;letter-spacing:-.05em;margin-left:-.04em}#busy-n{font-variant-numeric:tabular-nums}
+.meter{height:14px;background:#fff6;margin-top:34px}.meter i{display:block;height:100%;width:0;background:var(--dark)}
+.after{font-size:clamp(26px,3.6vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,9.6em) minmax(0,1fr) 2.6em;gap:14px;align-items:center;width:100%;min-height:46px;border:0;padding:4px 8px;margin-inline:-8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:6px}
+.row .g{font-weight:700}.row b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:26px}.track i{display:block;height:100%;background:var(--dark)}
+.row[aria-pressed=true]{background:#fff}
+.list{list-style:none;padding:0;margin:26px 0 0;columns:2;column-gap:48px}
+.list>li{break-inside:avoid;padding:20px 0;border-top:2px solid var(--ink);margin:0}
+.list>li.done{opacity:.45}
+.list header{display:flex;gap:14px;justify-content:space-between;align-items:baseline}
+.list h3{font-size:16px}.list time{font-size:14px;color:var(--soft);white-space:nowrap}
+.find{margin-top:14px}.q{font-size:19px;line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;font-size:14px;color:var(--soft)}
+.tags span:first-child{font-weight:700;color:var(--ink)}
+.quiet{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px;margin-left:auto}
+.list footer{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:6px}
+.list label{display:inline-flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+#notes-l{padding-left:0;list-style:none;margin-top:20px;max-width:46em}
+.flag{display:inline-block;background:#fff;color:var(--dark);font-weight:700;font-size:15px;padding:5px 12px;border-radius:4px;margin-bottom:18px}
+a{color:inherit}
+@media(max-width:800px){.two,.steps,.facts{grid-template-columns:minmax(0,1fr)}.list{columns:1}.chat p{font-size:17px}.row-b .btn{flex:1 1 100%}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em;gap:10px;font-size:16px}}
+</style>
+</head>
+<body data-view="start">
+
+<div class="v-start">
+  <div class="top" id="drop"><div class="in two">
+    <div>
+      <h1>What did I tell ChatGPT?</h1>
+      <p class="lead">Open your chat history here and see the private things you typed: health, money, family, passwords. Then go and delete those chats.</p>
+      <div class="row-b">
+        <input type="file" id="file" accept=".zip,.json,application/zip,application/json" multiple>
+        <label class="btn" for="file">Choose my chat history</label>
+        <button class="btn line" id="demo" type="button">Try it with a made-up one</button>
+      </div>
+      <p id="err" role="alert"></p>
+      <p class="small-print">Works with ChatGPT and Claude, in English. Your chats stay on this device: this page is blocked from connecting to anything, so you can turn your wifi off first.</p>
+    </div>
+    <div class="chat" aria-label="Example chat lines with the private parts covered">
+      <p>Why do people wake up at 3am? <span class="ex">the doctor put me on sertraline and I haven't told anyone at home</span></p>
+      <p>Lemon drizzle recipe for a 2lb loaf tin please</p>
+      <p>ok it's asking me to log in. <span class="ex">the password is Marmalade-Goat42</span></p>
+    </div>
+  </div></div>
+
+  <section><div class="in">
+    <h2>Get your chat history first</h2>
+    <div class="steps">
+      <div><h3>From ChatGPT</h3><ol>
+        <li>Open Settings, then Data controls.</li>
+        <li>Choose Export data and confirm.</li>
+        <li>Wait for the email or text message. It can take up to 7 days.</li>
+        <li>Download the ZIP within 24 hours, before the link runs out. Choose that ZIP here.</li></ol></div>
+      <div><h3>From Claude</h3><ol>
+        <li>Open Claude on the web or in the desktop app.</li>
+        <li>Open Settings, then Privacy.</li>
+        <li>Choose Export data and wait for the email.</li>
+        <li>Download the ZIP within 24 hours and choose it here. If you get two, choose both.</li></ol></div>
+    </div>
+  </div></section>
+
+  <section><div class="in">
+    <h2>While you wait, ask it</h2>
+    <p class="lead">Send ChatGPT this message. It only shows what it remembers right now, not everything you typed.</p>
+    <p class="q-ask" id="ask">List everything you know or have saved about me. Include my saved memories and anything you can see from past chats. Group it under health, money, relationships, family, work, legal, beliefs, contact details and passwords. Quote my own words where you can, and say which chat each one came from. Leave nothing out to be polite.</p>
+    <button class="btn small" id="copy" type="button">Copy this message</button>
+  </div></section>
+
+  <section><div class="in">
+    <h2>Check a message before you send it</h2>
+    <label class="lead" for="paste" style="display:block">Paste it here to see what is private in it.</label>
+    <textarea id="paste"></textarea>
+    <button class="btn small" id="paste-go" type="button">Check this text</button>
+  </div></section>
+
+  <section><div class="in">
+    <h2>It finds most of it, not all of it</h2>
+    <div class="facts">
+      <p><b>108 of 130</b>private messages found in a test it had never seen, counting the maybes. Looking for words like “my doctor” found 77.</p>
+      <p><b>13 of 200</b>harmless messages flagged by mistake, most of them only as a maybe. Looking for words flagged 50.</p>
+    </div>
+    <ul class="plain">
+      <li>The test messages were made up for this project. Real chats may give a different result.</li>
+      <li>It reads what you typed. It does not read photos, voice recordings, files you added, or the answers you got.</li>
+      <li>In other languages it only spots things like card numbers and passwords, and misses nearly everything else.</li>
+      <li>This is a free, open source project. It is not made by OpenAI or Anthropic.</li>
+    </ul>
+  </div></section>
+</div>
+
+<div class="v-busy top"><div class="in" aria-live="off">
+  <div class="big" id="busy-n">0</div>
+  <p class="after">private things so far</p>
+  <div class="meter"><i id="bar"></i></div>
+  <p class="lead" id="busy-t" role="status">Getting ready</p>
+  <div class="row-b"><button class="btn line" id="stop" type="button">Stop and show what you have</button></div>
+</div></div>
+
+<div class="v-done">
+  <div class="top"><div class="in two">
+    <div>
+      <p class="flag" id="demo-note">Made-up example, not your chats</p>
+      <p class="after" id="who" style="margin:0 0 14px"></p>
+      <div class="big" id="n">0</div>
+      <p class="after" id="n-t"></p>
+      <p class="lead" id="sub"></p>
+      <div class="row-b"><button class="btn" id="again" type="button">Check something else</button><button class="btn line" id="share" type="button">Save a picture of the numbers</button></div>
+    </div>
+    <div id="groups"></div>
+  </div></div>
+  <section id="list-sec"><div class="in">
+    <h2 id="list-h"></h2>
+    <p class="lead">Tap a covered line to read it. Nothing is shown until you do.</p>
+    <p class="muted small-print" id="how-delete"></p>
+    <div class="row-b"><button class="btn small" id="reveal" type="button"></button><button class="btn small line" id="maybe" type="button"></button></div>
+    <ul class="list" id="list"></ul>
+    <div class="row-b"><button class="btn small" id="more" type="button">Show more</button></div>
+  </div></section>
+  <section id="notes"><div class="in"><h2 id="notes-h"></h2><p class="lead">These can stay after you delete the chat they came from.</p><ul id="notes-l"></ul></div></section>
+  <section><div class="in"><p class="muted" id="extra"></p><p class="muted">It misses some things and gets some wrong, most of all the maybes. Open a chat and read it before you delete it.</p></div></section>
+</div>
+
+<!--DATA-->
+</body>
+</html>

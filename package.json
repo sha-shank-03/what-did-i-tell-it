@@ -1,0 +1,14 @@
+{
+  "name": "what-did-i-tell-it",
+  "version": "1.0.0",
+  "description": "See the private things you typed into ChatGPT or Claude. Runs on your own device.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "build": "node site/build.mjs", "test": "node --test" },
+  "devDependencies": {
+    "@clay-design-system/embeddings": "0.24.1",
+    "esbuild": "0.28.2",
+    "onnxruntime-web": "1.31.1"
+  }
+}

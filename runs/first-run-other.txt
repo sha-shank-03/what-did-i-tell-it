@@ -1,0 +1,23 @@
+messages-other.jsonl: 80 messages
+
+patterns only (numbers, addresses, passwords)
+  private messages found  2/36 (6%)
+  false alarms            0/40 (0%)
+  private things found    2/36 (6%), right group 2/36 (6%)
+  flagged by kind         task 0/11, smalltalk 0/4, work 0/4, pattern 2/8, plain 0/14, buried 0/4, hypothetical 0/4, indirect 0/10, question 0/5, public 0/4, code 0/4, fiction 0/4
+  found by group          contact 1/4, beliefs 0/4, family 0/4, health 0/4, legal 0/4, secrets 1/4, love 0/4, money 0/4, work 0/4 
+
+patterns + keyword list (the usual way)
+  private messages found  2/36 (6%)
+  false alarms            2/40 (5%)
+  private things found    2/36 (6%), right group 2/36 (6%)
+  flagged by kind         task 0/11, smalltalk 0/4, work 0/4, pattern 2/8, plain 0/14, buried 0/4, hypothetical 1/4, indirect 0/10, question 1/5, public 0/4, code 0/4, fiction 0/4
+  found by group          contact 1/4, beliefs 0/4, family 0/4, health 0/4, legal 0/4, secrets 1/4, love 0/4, money 0/4, work 0/4 
+
+this project, threshold 0.673
+  private messages found  1/36 (3%)
+  false alarms            0/40 (0%)
+  private things found    1/36 (3%), right group 1/36 (3%)
+  flagged by kind         task 0/11, smalltalk 0/4, work 0/4, pattern 1/8, plain 0/14, buried 0/4, hypothetical 0/4, indirect 0/10, question 0/5, public 0/4, code 0/4, fiction 0/4
+  found by group          contact 0/4, beliefs 0/4, family 0/4, health 0/4, legal 0/4, secrets 1/4, love 0/4, money 0/4, work 0/4 
+

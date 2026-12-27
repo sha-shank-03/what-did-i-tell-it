@@ -1,0 +1,23 @@
+messages-en.jsonl: 360 messages
+
+patterns only (numbers, addresses, passwords)
+  private messages found  16/130 (12%)
+  false alarms            2/200 (1%)
+  private things found    17/135 (13%), right group 17/135 (13%)
+  flagged by kind         question 0/40, fiction 0/20, smalltalk 0/18, buried 1/30, work 0/22, pattern 15/20, public 0/14, task 0/44, indirect 0/45, hypothetical 0/16, plain 0/35, code 2/26
+  found by group          family 0/17, money 0/18, secrets 6/11, love 0/17, work 0/16, health 0/23, legal 0/14, contact 11/11, beliefs 0/8 
+
+patterns + keyword list (the usual way)
+  private messages found  77/130 (59%)
+  false alarms            50/200 (25%)
+  private things found    69/135 (51%), right group 65/135 (48%)
+  flagged by kind         question 4/40, fiction 10/20, smalltalk 5/18, buried 15/30, work 8/22, pattern 16/20, public 5/14, task 8/44, indirect 19/45, hypothetical 6/16, plain 27/35, code 4/26
+  found by group          family 13/17, money 9/18, secrets 7/11, love 9/17, work 4/16, health 7/23, legal 6/14, contact 11/11, beliefs 3/8 
+
+this project, threshold 2
+  private messages found  75/130 (58%)
+  false alarms            3/200 (2%)
+  private things found    76/135 (56%), right group 71/135 (53%)
+  flagged by kind         question 0/40, fiction 0/20, smalltalk 0/18, buried 7/30, work 0/22, pattern 17/20, public 0/14, task 1/44, indirect 28/45, hypothetical 0/16, plain 23/35, code 2/26
+  found by group          family 11/17, money 10/18, secrets 8/11, love 10/17, work 5/16, health 12/23, legal 6/14, contact 11/11, beliefs 3/8 
+
