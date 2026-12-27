@@ -14,14 +14,17 @@ delete them. It is one web page, and your chats never leave your device.
      7 days, and its link stops working after 24 hours.
    - **Claude:** on the web or in the desktop app, Settings, Privacy, Export
      data. The link also stops working after 24 hours.
-2. Download [`index.html`](index.html) from this page (27 MB, the download button
-   is at the top right of the file) and open it in a browser on a computer.
-   Turn your wifi off first if you like. It still works.
+2. Open **<https://sha-shank-03.github.io/what-did-i-tell-it/>**. The first load
+   is 27 MB, because the AI model comes with it. After that you can turn your
+   wifi off and it still works.
 3. Choose the ZIP you were sent.
 
 Every private line is covered by a black bar until you tap it, so you can film
 your screen. Passwords and card numbers stay masked even then. Each finding
 links to its chat, where you can delete it.
+
+Would you rather not use a website? Download [`index.html`](index.html) and open
+it in a browser on a computer. It is the same page.
 
 No history file yet? Press **Try it with a made-up one**, or paste a single
 message to check it before you send it.
@@ -73,7 +76,8 @@ Three things you can check yourself:
 - It saves nothing. Close the tab and the result is gone.
 
 The only way out is a link you tap yourself, which opens that chat on
-chatgpt.com or claude.ai.
+chatgpt.com or claude.ai. On the web version GitHub, which hosts the page, can see
+that somebody opened it, but not the chats you check.
 
 Deleting a chat is permanent, and it does not delete what ChatGPT saved about
 you as a memory. The page lists the memories it can see. You remove those under
