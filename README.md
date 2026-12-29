@@ -15,7 +15,7 @@ delete them. It is one web page, and your chats never leave your device.
    - **Claude:** on the web or in the desktop app, Settings, Privacy, Export
      data. The link also stops working after 24 hours.
 2. Open **<https://sha-shank-03.github.io/what-did-i-tell-it/>**. The first load
-   is 27 MB, because the AI model comes with it. After that you can turn your
+   is about 20 MB, because the AI model comes with it. After that you can turn your
    wifi off and it still works.
 3. Choose the ZIP you were sent.
 
@@ -89,6 +89,7 @@ Settings, Personalization, Memory.
 2. Fixed patterns look for passwords, card and phone numbers, keys and addresses.
 3. A small language model ([all-MiniLM-L6-v2](licenses/README.md)) turns each
    sentence, and the message around it, into numbers that stand for its meaning.
+   It cannot write or chat, and no AI company is called.
 4. Two small classifiers, one on the meaning and one on the words, vote on
    whether it is private and which group it belongs to. They were trained on
    1,800 made-up messages in [`train`](train/).

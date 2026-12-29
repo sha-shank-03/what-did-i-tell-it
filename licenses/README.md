@@ -1,7 +1,8 @@
 # Other people's work inside index.html
 
-- **all-MiniLM-L6-v2**, the small language model and its vocabulary, unmodified
-  int8 ONNX export. Copyright the Sentence-Transformers authors (Nils Reimers,
+- **all-MiniLM-L6-v2**, the small language model and its vocabulary, int8
+  ONNX export. Changed in one way: the rows of its word table for unused entries and
+  for scripts English does not use are set to zero, to save space. Copyright the Sentence-Transformers authors (Nils Reimers,
   Iryna Gurevych) and the authors of the MiniLM model (Microsoft). Apache License
   2.0, full text in [`Apache-2.0.txt`](Apache-2.0.txt). Taken from the npm package
   `@clay-design-system/embeddings` 0.24.1.

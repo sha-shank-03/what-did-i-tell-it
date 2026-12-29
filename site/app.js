@@ -31,11 +31,12 @@ const whole = loaded ? Promise.resolve() : new Promise(ok => addEventListener('D
 function showLoading() {
   $('load').hidden = loaded;
   if (loaded) return;
-  $('load').textContent = `Getting the checker: ${arrived()}% of 27 MB. You can already choose your file.`;
-  if (state && !state.read) $('busy-t').textContent = `Getting the checker: ${arrived()}% of 27 MB`;
+  $('load').textContent = `Getting the checker: ${arrived()}% of 26 MB. You can already choose your file.`;
+  if (state && !state.read) $('busy-t').textContent = `Getting the checker: ${arrived()}% of 26 MB`;
   setTimeout(showLoading, 300);
 }
 let engine;
+const utf8 = b => new TextDecoder().decode(b);
 async function unpack(id) {
   const s = atob($(id).textContent.trim()), b = new Uint8Array(s.length);
   for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
@@ -45,8 +46,8 @@ function startEngine() {
   return engine ||= (async () => {
     await whole;
     if (!$('f-end')) throw new Error('the page did not finish loading, so reload it and try again');
-    const [wasm, model, vocab] = await Promise.all([unpack('f-wasm'), unpack('f-model'), unpack('f-vocab')]);
-    const weights = JSON.parse($('f-weights').textContent), voc = new TextDecoder().decode(vocab), code = $('f-worker').textContent;
+    const [wasm, model, voc, w8] = await Promise.all([unpack('f-wasm'), unpack('f-model'), unpack('f-vocab').then(utf8), unpack('f-weights').then(utf8)]);
+    const weights = JSON.parse(w8), code = $('f-worker').textContent;
     for (const id of PARTS) $(id).remove();          // the unpacked copies are enough; phones are short of memory
     const phone = matchMedia('(pointer: coarse)').matches;
     const n = Math.max(1, Math.min(phone ? 2 : 4, (navigator.hardwareConcurrency || 2) - 1));
