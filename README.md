@@ -14,7 +14,7 @@ delete them. It is one web page, and your chats never leave your device.
      7 days, and its link stops working after 24 hours.
    - **Claude:** on the web or in the desktop app, Settings, Privacy, Export
      data. The link also stops working after 24 hours.
-2. Open **<https://sha-shank-03.github.io/what-did-i-tell-it/>**. The first load
+2. Open **<https://moonbyteai.github.io/what-did-i-tell-it/>**. The first load
    is about 20 MB, because the AI model comes with it. After that you can turn your
    wifi off and it still works.
 3. Choose the ZIP you were sent.
