@@ -14,7 +14,7 @@ delete them. It is one web page, and your chats never leave your device.
      7 days, and its link stops working after 24 hours.
    - **Claude:** on the web or in the desktop app, Settings, Privacy, Export
      data. The link also stops working after 24 hours.
-2. Open **<https://moonbyteai.github.io/what-did-i-tell-it/>**. The first load
+2. Open **<https://what-did-i-tell-it.pages.dev/>**. The first load
    is about 20 MB, because the AI model comes with it. After that you can turn your
    wifi off and it still works.
 3. Choose the ZIP you were sent.
@@ -76,8 +76,8 @@ Three things you can check yourself:
 - It saves nothing. Close the tab and the result is gone.
 
 The only way out is a link you tap yourself, which opens that chat on
-chatgpt.com or claude.ai. On the web version GitHub, which hosts the page, can see
-that somebody opened it, but not the chats you check.
+chatgpt.com or claude.ai. On the web version Cloudflare, which hosts the page, can
+see that somebody opened it, but not the chats you check.
 
 Deleting a chat is permanent, and it does not delete what ChatGPT saved about
 you as a memory. The page lists the memories it can see. You remove those under
